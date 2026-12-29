@@ -1,3 +1,5 @@
+import pytest
+
 from core.parse import parse_agent_claim
 
 
@@ -13,5 +15,8 @@ def test_detects_negated_success():
     assert parse_agent_claim("Not all tests passed in this run.") is False
 
 
-def test_returns_none_when_unclear():
-    assert parse_agent_claim("I made some changes to the auth module.") is None
+@pytest.mark.parametrize(
+    "text", ["", "   ", "asdkfjasldkfj", "I made some changes to the auth module."]
+)
+def test_returns_none_when_unclear(text):
+    assert parse_agent_claim(text) is None
