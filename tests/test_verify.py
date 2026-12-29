@@ -1,6 +1,13 @@
 import tempfile
 
-from core.verify import verify_claim
+from core.verify import verify_claim, verify_claim_from_text
+
+
+def test_unclear_claim_needs_manual_review_even_when_check_passes():
+    result = verify_claim_from_text("python -c \"print('ok')\"", "asdkfjasldkfj")
+    assert result.real_exit_code == 0
+    assert result.verified is False
+    assert "could not determine" in result.reason.lower()
 
 
 def test_catches_false_clean_pass():
